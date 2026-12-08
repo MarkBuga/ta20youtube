@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Comment;
+use App\Models\Video;
 use App\Http\Requests\StoreCommentRequest;
 use App\Http\Requests\UpdateCommentRequest;
 
@@ -34,9 +35,15 @@ class CommentController extends Controller
      * @param  \App\Http\Requests\StoreCommentRequest  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(StoreCommentRequest $request)
+    public function store(StoreCommentRequest $request, Video $video)
     {
-        //
+        $comment = new Comment();
+        $comment->body = $request->validated('body');
+        $comment->user()->associate($request->user());
+        $video->comments()->save($comment);
+
+        return redirect()->route('videos.show', ['video' => $video])
+            ->with('status', 'Comment added.');
     }
 
     /**
