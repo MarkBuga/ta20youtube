@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\LikeController;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\VideoController;
@@ -24,6 +25,7 @@ Route::get('/video/{video}', [PublicController::class, 'video'])->name('public.v
 
 
 Route::middleware('auth')->group(function(){
+    Route::post('/videos/{video}/comments', [CommentController::class, 'store'])->name('comments.store');
     Route::get('/videos', [VideoController::class, 'index'])->name('videos.index');
     Route::get('/videos/create', [VideoController::class, 'create'])->name('videos.create');
     Route::post('/videos', [VideoController::class, 'store'])->name('videos.store');
