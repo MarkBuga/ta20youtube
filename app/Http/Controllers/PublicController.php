@@ -32,7 +32,7 @@ class PublicController extends Controller
     }
 
     public function video(Video $video){
-        return view('view', compact('video'));
+        return redirect()->route('videos.show', ['video' => $video]);
     }
 
     public function page1(){
